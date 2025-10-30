@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>折叠卡片测试</title>
+  <style>
+    .card {
+      margin: 10px;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+    
+    .card.collapsible {
+      padding: 0;
+      overflow: hidden;
+    }
+    
+    .collapsible-header {
+      padding: 12px;
+      cursor: pointer;
+      background: #f5f5f5;
+    }
+    
+    .collapsible-header:hover {
+      background: #e5e5e5;
+    }
+    
+    .card-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 12px;
+    }
+    
+    .card.collapsible.expanded .card-content {
+      max-height: none;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>折叠卡片测试</h1>
+  
+  <div class="card collapsible">
+    <h3 class="card-title collapsible-header">测试卡片 1</h3>
+    <div class="card-content">
+      <p>这是测试内容 1</p>
+    </div>
+  </div>
+  
+  <div class="card collapsible">
+    <h3 class="card-title collapsible-header">测试卡片 2</h3>
+    <div class="card-content">
+      <p>这是测试内容 2</p>
+    </div>
+  </div>
+  
+  <script>
+    console.log('脚本开始执行');
+    
+    let currentExpandedCard = null;
+    
+    function initCollapsibleCards() {
+      console.log('开始初始化折叠卡片');
+      const collapsibleCards = document.querySelectorAll('.collapsible');
+      console.log('找到卡片数量:', collapsibleCards.length);
+      
+      collapsibleCards.forEach((card, index) => {
+        const header = card.querySelector('.collapsible-header');
+        console.log(`卡片 ${index}:`, card, '标题:', header);
+        
+        if (header) {
+          console.log(`为卡片 ${index} 添加点击事件`);
+          header.addEventListener('click', (e) => {
+            console.log('点击了卡片标题:', header.textContent);
+            
+            if (card.classList.contains('expanded')) {
+              card.classList.remove('expanded');
+              currentExpandedCard = null;
+              console.log('收起卡片');
+            } else {
+              if (currentExpandedCard && currentExpandedCard !== card) {
+                currentExpandedCard.classList.remove('expanded');
+              }
+              
+              card.classList.add('expanded');
+              currentExpandedCard = card;
+              console.log('展开卡片');
+            }
+          });
+        } else {
+          console.error('未找到卡片标题:', card);
+        }
+      });
+      console.log('折叠卡片初始化完成');
+    }
+    
+    initCollapsibleCards();
+  </script>
+</body>
+</html>
+
